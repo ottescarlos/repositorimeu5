@@ -1,0 +1,802 @@
+
+/* =================================
+   1. CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --azul-escuro: #101b2d;
+    --azul-profundo: #0b1423;
+    --azul: #147dba;
+    --ciano: #45c4df;
+    --fundo: #f4f6f9;
+    --branco: #ffffff;
+    --texto: #273244;
+    --cinza: #748094;
+    --borda: #e5eaf0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =================================
+   2. MENU SUPERIOR
+================================= */
+
+.topo {
+    background: var(--azul-escuro);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+.navbar {
+    max-width: 1250px;
+    min-height: 82px;
+    margin: auto;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: white;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--ciano);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.menu a {
+    color: #dce5f1;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: var(--ciano);
+}
+
+#botaotema {
+    border: 1px solid #45546a;
+    background: transparent;
+    color: white;
+    border-radius: 30px;
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+#botaotema:hover {
+    background: #263951;
+}
+
+
+/* =================================
+   3. APRESENTAÇÃO PRINCIPAL
+================================= */
+
+.hero {
+    background:
+        radial-gradient(circle at 80% 30%, #193b58 0%, transparent 35%),
+        linear-gradient(120deg, #0b1423, #142a43);
+
+    color: white;
+    padding: 85px 35px 25px;
+}
+
+.hero-conteudo {
+    max-width: 1150px;
+    margin: auto;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 70px;
+}
+
+.hero-texto {
+    flex: 1;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: var(--ciano);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--ciano);
+}
+
+.hero-texto > p {
+    color: #c4d0df;
+    max-width: 550px;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 13px 21px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.botao-principal {
+    background: var(--ciano);
+    color: #102033;
+}
+
+.botao-principal:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.botao-secundario {
+    border: 1px solid #63768c;
+    color: white;
+}
+
+.botao-secundario:hover {
+    background: #263951;
+}
+
+.hero-imagem {
+    width: 340px;
+    height: 390px;
+    position: relative;
+    flex-shrink: 0;
+    border: 7px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.hero-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imagem-legenda {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 18px 18px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    display: flex;
+    flex-direction: column;
+}
+
+.imagem-legenda span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--ciano);
+}
+
+.imagem-legenda strong {
+    font-size: 17px;
+    color: white;
+}
+
+.hero-rodape {
+    max-width: 1150px;
+    margin: 65px auto 0;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #aebed0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* =================================
+   4. ESTRUTURA DAS SEÇÕES
+================================= */
+
+.secao {
+    max-width: 1150px;
+    margin: auto;
+    padding: 100px 35px;
+    scroll-margin-top: 80px;
+}
+
+.titulo-secao {
+    margin-bottom: 45px;
+}
+
+.numero-secao {
+    display: block;
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.titulo-secao h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: var(--azul-escuro);
+    margin-bottom: 10px;
+}
+
+.titulo-secao p {
+    color: var(--cinza);
+    font-size: 15px;
+}
+
+
+/* =================================
+   5. SOBRE MIM
+================================= */
+
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.sobre-destaque {
+    background: var(--azul-escuro);
+    color: white;
+    padding: 40px;
+    border-radius: 14px;
+    min-height: 260px;
+}
+
+.aspas {
+    font-family: Georgia, serif;
+    color: var(--ciano);
+    font-size: 70px;
+    line-height: 0.8;
+}
+
+.sobre-destaque h3 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 10px 0 25px;
+}
+
+.linha-destaque {
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--ciano);
+    margin-bottom: 18px;
+}
+
+.sobre-destaque p {
+    color: #c6d2e0;
+    font-size: 12px;
+}
+
+.sobre-texto p {
+    color: #596579;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+
+/* =================================
+   6. EXPERIÊNCIA NO EXÉRCITO
+================================= */
+
+.exercito-card {
+    background: var(--azul-escuro);
+    color: white;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.exercito-imagem {
+    min-height: 420px;
+}
+
+.exercito-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.exercito-texto {
+    padding: 45px;
+}
+
+.exercito-texto h3 {
+    font-size: 29px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.exercito-texto p {
+    color: #c4d0df;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.reconhecimento {
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px solid #40536c;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.reconhecimento-icone {
+    color: #f3c969;
+    font-size: 30px;
+}
+
+.reconhecimento div {
+    display: flex;
+    flex-direction: column;
+}
+
+.reconhecimento strong {
+    font-size: 14px;
+}
+
+.reconhecimento small {
+    color: #c4d0df;
+    font-size: 11px;
+}
+
+
+/* =================================
+   7. HOBBIES
+================================= */
+
+.hobbies-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.hobby-card {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    padding: 30px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(19, 50, 80, 0.1);
+    border-color: var(--ciano);
+}
+
+.hobby-numero {
+    position: absolute;
+    top: 20px;
+    right: 23px;
+    color: #c6d3df;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.hobby-icone {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background: #e7f6fa;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.hobby-card h3 {
+    font-size: 20px;
+    color: var(--azul-escuro);
+    margin-bottom: 12px;
+}
+
+.hobby-card p {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+
+/* =================================
+   8. GALERIA DE FOTOS
+================================= */
+
+.galeria-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 230px;
+    gap: 18px;
+}
+
+.galeria-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #dce5ec;
+}
+
+.galeria-grande {
+    grid-row: span 2;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.06);
+}
+
+.galeria-item figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 20px 18px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.galeria-item figcaption span {
+    color: var(--ciano);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.galeria-item figcaption strong {
+    font-size: 14px;
+}
+
+
+/* =================================
+   9. MENSAGEM FINAL
+================================= */
+
+.mensagem-final {
+    background: linear-gradient(120deg, #0b1423, #173b59);
+    color: white;
+    padding: 75px 25px;
+    text-align: center;
+}
+
+.mensagem-final h2 {
+    max-width: 650px;
+    margin: 0 auto 15px;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.mensagem-final p {
+    color: #c4d0df;
+    font-size: 14px;
+}
+
+
+/* =================================
+   10. RODAPÉ
+================================= */
+
+.rodape {
+    background: #080f1b;
+    color: #b5c1cf;
+    min-height: 90px;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.rodape p {
+    font-size: 12px;
+}
+
+.voltar-topo {
+    color: var(--ciano);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =================================
+   11. MODO ESCURO
+================================= */
+
+body.tema-escuro {
+    --fundo: #101722;
+    --texto: #e6edf5;
+    --cinza: #a9b7c8;
+    --borda: #354253;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+body.tema-escuro .secao {
+    color: #e6edf5;
+}
+
+body.tema-escuro .titulo-secao h2 {
+    color: #e6edf5;
+}
+
+body.tema-escuro .titulo-secao p,
+body.tema-escuro .sobre-texto p {
+    color: #a9b7c8;
+}
+
+body.tema-escuro .hobby-card {
+    background: #202c3b;
+    border-color: #354253;
+}
+
+body.tema-escuro .hobby-card h3 {
+    color: #e6edf5;
+}
+
+body.tema-escuro .hobby-card p {
+    color: #a9b7c8;
+}
+
+body.tema-escuro .hobby-numero {
+    color: #71849a;
+}
+
+
+/* =================================
+   12. TABLETS
+================================= */
+
+@media (max-width: 950px) {
+
+    .navbar {
+        padding: 18px 22px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu {
+        gap: 18px;
+    }
+
+    .hero-conteudo {
+        gap: 30px;
+    }
+
+    .hero-imagem {
+        width: 280px;
+        height: 340px;
+    }
+
+    .sobre-conteudo {
+        gap: 30px;
+    }
+
+    .exercito-texto {
+        padding: 30px;
+    }
+
+    .hobbies-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =================================
+   13. CELULARES
+================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 20px 15px;
+        gap: 18px;
+    }
+
+    .menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 50px 20px 20px;
+    }
+
+    .hero-conteudo {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-imagem {
+        width: min(100%, 300px);
+        height: 330px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-texto > p {
+        font-size: 14px;
+    }
+
+    .hero-botoes {
+        justify-content: center;
+    }
+
+    .hero-rodape {
+        margin-top: 40px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 9px;
+    }
+
+    .secao {
+        padding: 65px 20px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 29px;
+    }
+
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .sobre-destaque {
+        padding: 28px;
+    }
+
+    .exercito-card {
+        grid-template-columns: 1fr;
+    }
+
+    .exercito-imagem {
+        min-height: 250px;
+        height: 250px;
+    }
+
+    .exercito-texto {
+        padding: 28px 22px;
+    }
+
+    .exercito-texto h3 {
+        font-size: 25px;
+    }
+
+    .hobbies-container {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-container {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 180px;
+        gap: 10px;
+    }
+
+    .galeria-grande {
+        grid-row: span 1;
+    }
+
+    .galeria-item figcaption {
+        padding: 25px 10px 10px;
+        gap: 7px;
+    }
+
+    .galeria-item figcaption strong {
+        font-size: 11px;
+    }
+
+    .mensagem-final {
+        padding: 55px 22px;
+    }
+
+    .mensagem-final h2 {
+        font-size: 27px;
+    }
+
+    .rodape {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 15px;
+    }
+
+}
+
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+
+    .galeria-container {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 230px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+}
